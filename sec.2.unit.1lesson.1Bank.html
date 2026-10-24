@@ -298,6 +298,25 @@ details.src .psg{border:0;border-radius:0;background:transparent}
 </section>
 
 <script>
+/* SamySchool — كود الطالب: بيتقري من تسجيل دخول المنصة (ss_auth) ويتبعت مع كل سطر للشيت */
+(function(){
+  var code='';
+  try{ var a=JSON.parse(localStorage.getItem('ss_auth')||'null'); if(a&&a.code) code=String(a.code).trim().toUpperCase(); }catch(e){}
+  window.svbStudentCode=code;
+  var of=window.fetch; if(!of) return;
+  window.fetch=function(u,o){
+    try{
+      var url=(typeof u==='string')?u:(u&&u.url)||'';
+      if(url.indexOf('script.google.com/macros')>-1 && o && typeof o.body==='string'){
+        var p=JSON.parse(o.body);
+        if(p && typeof p==='object' && !p.studentCode){ p.studentCode=code; o=Object.assign({},o,{body:JSON.stringify(p)}); }
+      }
+    }catch(e){}
+    return of.call(this,u,o);
+  };
+})();
+</script>
+<script>
 /* SamySchool — ربط الملف بجوجل شيت (اسم الطالب + كل إجابة) */
 (function(){
   var URL="https://script.google.com/macros/s/AKfycbyjAmdQjBkdDAqWyBX2vp4hLSK08rcWOr8aiaVulMWbXu_nb_98GCrbSd-qUYcTQSxNyw/exec", TAG="bac2-u1-l1-question-bank", TITLE="بنك أسئلة تفاعلي على الدرس الأول — Unit 1";
